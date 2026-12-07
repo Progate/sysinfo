@@ -150,7 +150,7 @@ ntapi = { version = "0.4", optional = true }
 # versions when bumping to a new release, and only increase the minimum when absolutely necessary.
 windows = { version = ">=0.62, <0.63", optional = true }
 
-[target.'cfg(not(any(target_os = "unknown", target_arch = "wasm32")))'.dependencies]
+[target.'cfg(not(any(target_os = "unknown", all(target_arch = "wasm32", not(target_os = "linux")))))'.dependencies]
 libc = "^0.2.173"
 
 [target.'cfg(any(target_os = "macos", target_os = "ios"))'.dependencies]
